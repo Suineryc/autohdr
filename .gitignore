@@ -1,0 +1,46 @@
+# Environments
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Python artifacts
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.dylib
+
+# Logs / temps
+*.log
+*.tmp
+
+# Model/checkpoint/binary weights
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.onnx
+
+# Archives
+*.tgz
+*.tar.gz
+*.zip
+
+# Project outputs and data
+runs/
+data/
+submission_outputs*/
+preview*/
+debug_tensor_trace*/
+benchmark*.json
+
+# Large images from generated outputs
+*.png
+*.jpg
+*.jpeg
+
+# Node/other
+node_modules/

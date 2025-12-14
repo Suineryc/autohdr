@@ -1,0 +1,76 @@
+run_name: fivek_pretrain
+seed: 1337
+device: cuda
+num_workers: 8
+precision: bf16
+torch_compile: true
+
+paths:
+  fivek_root: data/external/fivek
+  processed_root: data/processed_fivek
+  runs_root: runs_fivek
+  checkpoints: runs_fivek/checkpoints
+  logs: runs_fivek/logs
+
+data:
+  resolution: 512
+  crop_size: 512
+  batch_size: 4
+  accum_steps: 1
+  pin_memory: true
+  persistent_workers: true
+  train_split: data/external/fivek/train.txt
+  val_split: data/external/fivek/val.txt
+  thumb_size: 256
+  p_top: 0.25
+  p_bright: 0.25
+
+model:
+  feature_dim: 256
+  lut_size: 33
+  lut_bases: 6
+  lut_scale: 0.1
+  grid_depth: 8
+  grid_height: 16
+  grid_width: 16
+  grid_scale: 0.1
+  use_pretrained_encoder: true
+  mask_channels: 9
+
+optim:
+  lr: 3.0e-4
+  weight_decay: 0.05
+  betas: [0.9, 0.999]
+  warmup_epochs: 3
+  max_epochs: 20
+  clip_grad: 1.0
+  ema_decay: 0.999
+
+loss:
+  lab_l1: 0.45
+  lab_l1_weighted: 0.20
+  msssim: 0.25
+  grad: 0.10
+  lpips: 0.0
+  dino: 0.0
+  mask_sparsity: 0.01
+  delta_restraint: 0.05
+  lut_smooth: 0.002
+  lut_monotonic: 0.0005
+  lut_identity: 0.0005
+  grid_smooth: 0.001
+  grid_identity: 0.0005
+
+logging:
+  log_every: 50
+  ckpt_every: 1
+  audit_every: 5
+  max_keep: 3
+  audit_ids: runs_fivek/audit_ids.txt
+
+inference:
+  tile_size: 1024
+  tile_overlap: 96
+  feather: true
+  output_format: png
+

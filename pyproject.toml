@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autohdr"
+version = "0.1.0"
+description = "AutoHDR HybridGrid real-estate photo enhancement pipeline for GX10."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "AutoHDR Team" }
+]
+dependencies = [
+  "torch",
+  "torchvision",
+  "numpy",
+  "scipy",
+  "opencv-python-headless",
+  "kornia",
+  "tqdm",
+  "pyyaml",
+  "scikit-image",
+  "scikit-learn",
+  "matplotlib",
+  "pytest",
+  "timm",
+  "pytorch-msssim",
+  "lpips",
+  "boto3",
+  "click",
+  "Pillow"
+]
+
+[tool.setuptools.packages.find]
+include = ["autohdr*"]
+
+
+
